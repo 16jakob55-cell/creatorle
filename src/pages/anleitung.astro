@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = "So funktioniert's – CreatorRaten";
+const description =
+	'So funktioniert CreatorRaten: Errate jeden Tag den DACH-Creator in höchstens 8 Versuchen. Regeln, Farben und Reichweiten-Stufen.';
+---
+
+<Base title={title} description={description}>
+	<main>
+		<h1>So funktioniert’s</h1>
+		<ol>
+			<li>Jeden Tag um 00:00 Uhr (Berliner Zeit) gibt es einen neuen DACH-Creator. Du hast höchstens 8 Versuche.</li>
+			<li>Tippe einen Namen ein und wähle einen Vorschlag aus. Gesucht wird auch über frühere Namen und Abkürzungen.</li>
+			<li>Jede Kachel zeigt eine Farbe und ein Symbol: ✓ = gleich, ≈ = nah dran, Pfeil = Richtung. Farbe allein gibt nie das Ergebnis an.</li>
+			<li>Bei Treffer oder nach dem 8. Versuch ist das Rätsel vorbei. Du kannst das Ergebnis teilen, ohne den Namen zu verraten.</li>
+		</ol>
+
+		<h2>Beispiel</h2>
+		<p>
+			Du tippst einen Creator mit Jahrgang 1995. Gesucht ist ein Creator mit Jahrgang 1999. Die Jahrgang-Kachel ist gelb
+			(bis 3 Jahre Abstand) und zeigt ⬆️, weil der gesuchte Jahrgang höher ist.
+		</p>
+
+		<h2>Reichweiten-Stufen</h2>
+		<ul>
+			<li>Stufe 0: unter 500.000 Follower</li>
+			<li>Stufe 1: 500.000 bis 1 Million</li>
+			<li>Stufe 2: 1 Million bis 3 Millionen</li>
+			<li>Stufe 3: 3 Millionen bis 10 Millionen</li>
+			<li>Stufe 4: über 10 Millionen</li>
+		</ul>
+		<p>Gemeint ist die Follower-Zahl auf der Hauptplattform des Creators.</p>
+	</main>
+</Base>

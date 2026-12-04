@@ -1,22 +1,35 @@
 ---
-import Game from "../components/Game";
-import "../styles/global.css";
+import Base from '../layouts/Base.astro';
+import Game from '../components/Game';
+import '../styles/global.css';
+
+const title = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages';
+const description = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages.';
+
+// Strukturierte Daten (schema.org): WebSite und VideoGame
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{ '@type': 'WebSite', name: 'CreatorRaten', url: Astro.site?.href, inLanguage: 'de' },
+		{
+			'@type': 'VideoGame',
+			name: 'CreatorRaten',
+			url: Astro.site?.href,
+			description,
+			genre: 'Ratespiel',
+			inLanguage: 'de',
+			gamePlatform: 'Web Browser',
+			playMode: 'SinglePlayer',
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+		},
+	],
+};
 ---
 
-<html lang="de">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, viewport-fit=cover" />
-		<meta name="generator" content={Astro.generator} />
-		<title>CreatorRaten</title>
-		<meta name="description" content="CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages." />
-	</head>
-	<body>
-		<main>
-			<Game mode="daily" client:only="preact" />
-			<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
-		</main>
-	</body>
-</html>
+<Base title={title} description={description}>
+	<main>
+		<Game mode="daily" client:only="preact" />
+		<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
+	</main>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
