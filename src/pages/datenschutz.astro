@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+
+<Base title="Datenschutz - CreatorRaten" description="Datenschutzerklärung von CreatorRaten.">
+	<h1>Datenschutzerklärung</h1>
+	<h2>Verantwortlich</h2>
+	<p>{site.owner}, {site.address}, {site.email}</p>
+	<h2>Hosting</h2>
+	<p>Die Seite wird bei Cloudflare Pages gehostet. Beim Aufruf werden technisch notwendige Server-Logs verarbeitet.</p>
+	<h2>Statistik</h2>
+	<p>Wir nutzen Cloudflare Web Analytics. Diese Statistik setzt keine Cookies und speichert keine personenbezogenen Daten.</p>
+	<h2>Spielstand im Browser</h2>
+	<p>
+		Der Spielstand und die Statistik werden im localStorage deines Browsers gespeichert. Das ist technisch
+		notwendig, um das Spiel fortzusetzen. Die Daten verlassen dein Gerät nicht und können jederzeit in den
+		Browser-Einstellungen gelöscht werden.
+	</p>
+	<h2>Werbung</h2>
+	<p>Derzeit wird keine Werbung ausgespielt. Sollte sich das ändern, wird diese Erklärung vorher angepasst.</p>
+	<h2>Deine Rechte</h2>
+	<p>
+		Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie
+		Widerspruch gegen die Verarbeitung. Wende dich dafür an {site.email}.
+	</p>
+	<p><a href="/">Zurück zum Spiel</a></p>
+</Base>

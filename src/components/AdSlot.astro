@@ -1,0 +1,45 @@
+---
+import { site } from '../config';
+
+// Feste Höhe, damit nichts springt, wenn Werbung nachlädt
+interface Props {
+	size?: 'banner' | 'rectangle';
+}
+
+const { size = 'banner' } = Astro.props;
+---
+
+<div class={`ad-slot ad-slot--${size}`} aria-label="Werbung">
+	{
+		site.adsActive ? (
+			<div class="ad-slot__ad" />
+		) : (
+			<a href={site.coffeeUrl} rel="noopener" target="_blank">Unterstütze CreatorRaten: Buy me a coffee</a>
+		)
+	}
+</div>
+
+<style>
+	.ad-slot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 1rem auto;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+	.ad-slot--banner {
+		width: 320px;
+		height: 100px;
+	}
+	.ad-slot--rectangle {
+		width: 300px;
+		height: 250px;
+	}
+	@media (min-width: 768px) {
+		.ad-slot--banner {
+			width: 728px;
+			height: 90px;
+		}
+	}
+</style>
