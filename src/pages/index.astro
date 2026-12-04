@@ -3,17 +3,17 @@ import Base from '../layouts/Base.astro';
 import Game from '../components/Game';
 import '../styles/global.css';
 
-const title = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages';
-const description = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages.';
+const title = 'Creatorle – Errate den YouTuber, Streamer oder TikToker des Tages';
+const description = 'Creatorle – Errate den YouTuber, Streamer oder TikToker des Tages.';
 
 // Strukturierte Daten (schema.org): WebSite und VideoGame
 const jsonLd = {
 	'@context': 'https://schema.org',
 	'@graph': [
-		{ '@type': 'WebSite', name: 'CreatorRaten', url: Astro.site?.href, inLanguage: 'de' },
+		{ '@type': 'WebSite', name: 'Creatorle', url: Astro.site?.href, inLanguage: 'de' },
 		{
 			'@type': 'VideoGame',
-			name: 'CreatorRaten',
+			name: 'Creatorle',
 			url: Astro.site?.href,
 			description,
 			genre: 'Ratespiel',
@@ -26,6 +26,7 @@ const jsonLd = {
 };
 ---
 
+<<<<<<< HEAD
 <Base title={title} description={description}>
 	<main>
 		<Game mode="daily" client:only="preact" />
@@ -33,3 +34,20 @@ const jsonLd = {
 	</main>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>
+=======
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Creatorle</title>
+		<meta name="description" content="Creatorle – Errate den YouTuber, Streamer oder TikToker des Tages." />
+	</head>
+	<body>
+		<h1>Creatorle</h1>
+		<p>Die Seite wird gerade aufgebaut.</p>
+	</body>
+</html>
+>>>>>>> claude/ap7-creatorle-domain-4b63db
