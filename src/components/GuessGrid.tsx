@@ -39,7 +39,8 @@ function Tile({ cell, text, label }: { cell: Cell; text: string; label: string }
   );
 }
 
-export default function GuessGrid({ rows }: { rows: Row[] }) {
+// freshId: Zeile, die gerade geraten wurde. Ihre Kacheln drehen sich nacheinander um.
+export default function GuessGrid({ rows, freshId }: { rows: Row[]; freshId: string | null }) {
   return (
     <div class="grid">
       <div class="cols" aria-hidden="true">
@@ -49,9 +50,11 @@ export default function GuessGrid({ rows }: { rows: Row[] }) {
         {rows.map(({ guess, feedback }) => (
           <li class="row" key={guess.id}>
             <div class="name">{guess.name}</div>
-            <div class="tiles">
-              {COLS.map((c) => (
-                <Tile key={c.key} cell={feedback[c.key]} text={valueOf(c.key, guess)} label={c.label} />
+            <div class={`tiles${guess.id === freshId ? " flip" : ""}`}>
+              {COLS.map((c, i) => (
+                <div key={c.key} style={{ "--i": String(i) }}>
+                  <Tile cell={feedback[c.key]} text={valueOf(c.key, guess)} label={c.label} />
+                </div>
               ))}
             </div>
           </li>
