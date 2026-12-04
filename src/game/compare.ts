@@ -2,6 +2,8 @@
 export type Creator = {
   id: string;
   name: string;
+  aliases?: string[];
+  dailyEligible?: boolean;
   gender: string;
   country: string;
   birthYear: number | null;

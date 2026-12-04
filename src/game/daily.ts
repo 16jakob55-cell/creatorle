@@ -24,3 +24,9 @@ export function puzzleNumber(date: string, start: string = START_DATE): number {
 }
 
 export const todayNumber = (now?: Date) => puzzleNumber(berlinDate(now));
+
+// shortcut: Tagesziel ist die Reihenfolge der tagesgeeigneten Creator, der Plan kommt mit schedule.json in AP7.
+export function dailyTarget<T extends { dailyEligible?: boolean }>(creators: T[], number: number): T {
+  const eligible = creators.filter((c) => c.dailyEligible !== false);
+  return eligible[(number - 1) % eligible.length];
+}

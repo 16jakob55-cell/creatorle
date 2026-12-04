@@ -1,4 +1,6 @@
 ---
+import Game from "../components/Game";
+import "../styles/global.css";
 ---
 
 <html lang="de">
@@ -6,13 +8,15 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, viewport-fit=cover" />
 		<meta name="generator" content={Astro.generator} />
 		<title>CreatorRaten</title>
 		<meta name="description" content="CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages." />
 	</head>
 	<body>
-		<h1>CreatorRaten</h1>
-		<p>Die Seite wird gerade aufgebaut.</p>
+		<main>
+			<Game client:only="preact" />
+			<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
+		</main>
 	</body>
 </html>
