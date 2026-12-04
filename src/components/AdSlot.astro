@@ -13,7 +13,7 @@ const { size = 'banner' } = Astro.props;
 	{
 		site.adsActive ? (
 			<div class="ad-slot__ad" />
-		) : (
+		) : site.coffeeUrl && (
 			<a href={site.coffeeUrl} rel="noopener" target="_blank">Unterstütze Creatorle: Buy me a coffee</a>
 		)
 	}

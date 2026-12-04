@@ -6,7 +6,7 @@ import { site } from '../config';
 	<nav>
 		<a href="/impressum">Impressum</a>
 		<a href="/datenschutz">Datenschutz</a>
-		<a href={site.coffeeUrl} rel="noopener" target="_blank">Buy me a coffee</a>
+		{site.coffeeUrl && <a href={site.coffeeUrl} rel="noopener" target="_blank">Buy me a coffee</a>}
 	</nav>
 	<p>Kein offizielles Angebot der Creator oder Plattformen.</p>
 </footer>
