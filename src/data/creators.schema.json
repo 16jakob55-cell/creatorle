@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreatorRaten Creator-Datenbank",
+  "type": "object",
+  "required": ["version", "creators"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "creators": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/creator" }
+    }
+  },
+  "$defs": {
+    "creator": {
+      "type": "object",
+      "required": [
+        "id", "name", "aliases", "gender", "country", "birthYear", "platform",
+        "categories", "tier", "url", "dailyEligible", "verifiedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^c-\\d{4}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "gender": { "enum": ["m", "w", "d", "gruppe"] },
+        "country": { "enum": ["DE", "AT", "CH", "other"] },
+        "birthYear": {
+          "anyOf": [
+            { "type": "integer", "minimum": 1900, "maximum": 2100 },
+            { "type": "null" }
+          ]
+        },
+        "platform": { "enum": ["youtube", "twitch", "tiktok", "instagram"] },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "gaming", "lifestyle", "comedy", "fitness", "music", "education",
+              "beauty", "food", "sport", "reaction", "vlog", "art"
+            ]
+          }
+        },
+        "tier": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "dailyEligible": { "type": "boolean" },
+        "verifiedAt": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

@@ -7,6 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "validate:data": "node scripts/validate-data.ts",
+    "prebuild": "node scripts/validate-data.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
