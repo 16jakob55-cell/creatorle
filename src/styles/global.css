@@ -8,7 +8,8 @@
   --green: #3fa34d;
   --yellow: #c9a227;
   --gray: #3a3a40;
-  --accent: #8b5cf6;
+  --accent: #a78bfa;
+  --on-accent: #121214;
   --dark-ink: #121214;
 }
 :root[data-theme="light"] {
@@ -21,6 +22,7 @@
   --yellow: #c9a227;
   --gray: #d4d4d8;
   --accent: #7c3aed;
+  --on-accent: #ffffff;
   --dark-ink: #1a1a1a;
 }
 
@@ -96,9 +98,9 @@ main {
   padding: 0 12px;
   cursor: pointer;
 }
-.suggest li.active { background: var(--accent); color: #fff; }
+.suggest li.active { background: var(--accent); color: var(--on-accent); }
 .badge { font-size: 13px; color: var(--muted); }
-.suggest li.active .badge { color: #fff; }
+.suggest li.active .badge { color: var(--on-accent); }
 
 .status { margin: 12px 0 0; text-align: center; font-weight: 600; }
 
@@ -185,7 +187,7 @@ a.icon { display: inline-flex; align-items: center; justify-content: center; tex
 .sheet h3 { font-size: 16px; margin: 20px 0 8px; }
 .btn {
   width: 100%; min-height: 44px; margin-top: 12px; padding: 0 16px;
-  border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+  border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent);
   font: inherit; font-weight: 600; cursor: pointer;
 }
 .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--gray); margin-top: 20px; }
@@ -224,7 +226,7 @@ a.icon { display: inline-flex; align-items: center; justify-content: center; tex
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   text-align: center;
   font-weight: 600;
   font-size: 14px;
@@ -241,4 +243,4 @@ a.icon { display: inline-flex; align-items: center; justify-content: center; tex
   font: inherit;
   cursor: pointer;
 }
-.tab.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
