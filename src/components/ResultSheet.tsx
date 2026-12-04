@@ -11,18 +11,26 @@ export function formatCountdown(ms: number): string {
   return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
 }
 
-type Props = { number: number; target: Creator; won: boolean; rows: Feedback[]; onClose: () => void };
+type Props = {
+  puzzle: number | "Endlos";
+  target: Creator;
+  won: boolean;
+  rows: Feedback[];
+  onNext?: () => void; // nur Endlos-Modus: "Nächste Runde" statt Countdown
+  onClose: () => void;
+};
 
-export default function ResultSheet({ number, target, won, rows, onClose }: Props) {
+export default function ResultSheet({ puzzle, target, won, rows, onNext, onClose }: Props) {
   const [left, setLeft] = useState(() => msUntilNextMidnight());
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    if (onNext) return;
     const id = setInterval(() => setLeft(msUntilNextMidnight()), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [onNext]);
 
-  const text = buildShare({ puzzle: number, rows, won });
+  const text = buildShare({ puzzle, rows, won });
 
   const share = async () => {
     if (navigator.share) {
@@ -51,7 +59,14 @@ export default function ResultSheet({ number, target, won, rows, onClose }: Prop
       <button class="btn" onClick={share}>Ergebnis teilen</button>
       <p class="hint">Niemand wird gespoilert: Der Text verrät den Namen nicht.</p>
       {copied && <p class="hint" role="status">Kopiert!</p>}
-      <p class="countdown">Nächstes Rätsel in <span>{formatCountdown(left)}</span></p>
+      {onNext ? (
+        <button class="btn ghost next" onClick={onNext}>Nächste Runde</button>
+      ) : (
+        <>
+          <p class="countdown">Nächstes Rätsel in <span>{formatCountdown(left)}</span></p>
+          <p class="hint"><a href="/endlos">Weiter im Endlos-Modus</a></p>
+        </>
+      )}
       <div class="ad ad-box" aria-hidden="true">Buy me a coffee</div>
     </Sheet>
   );

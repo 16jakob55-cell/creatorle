@@ -1,0 +1,22 @@
+---
+import Game from "../components/Game";
+import "../styles/global.css";
+---
+
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, viewport-fit=cover" />
+		<meta name="generator" content={Astro.generator} />
+		<title>CreatorRaten – Endlos-Modus</title>
+		<meta name="description" content="CreatorRaten – Endlos-Modus: so oft raten, wie du willst." />
+	</head>
+	<body>
+		<main>
+			<Game mode="endless" client:only="preact" />
+			<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
+		</main>
+	</body>
+</html>
