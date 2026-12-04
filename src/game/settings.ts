@@ -28,6 +28,26 @@ export function saveSettings(kv: KV, s: Settings): void {
   }
 }
 
+// Länder-Filter für den Endlos-Modus. Leere Liste = alle Länder.
+const KEY_FILTER = "endless-filter";
+
+export function loadFilter(kv: KV): string[] {
+  try {
+    const s = JSON.parse(kv.getItem(KEY_FILTER) ?? "null") as { v: 1; countries: unknown } | null;
+    return s?.v === 1 && Array.isArray(s.countries) ? s.countries.filter((c): c is string => typeof c === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveFilter(kv: KV, countries: string[]): void {
+  try {
+    kv.setItem(KEY_FILTER, JSON.stringify({ v: 1, countries }));
+  } catch {
+    // Speicher gesperrt: Filter gilt nur für diesen Besuch
+  }
+}
+
 // Setzt die Schalter am <html>-Element; CSS und das Inline-Skript im Kopf lesen sie.
 export function applySettings(root: HTMLElement, s: Settings): void {
   root.dataset.theme = s.theme;

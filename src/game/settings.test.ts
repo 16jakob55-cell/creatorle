@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultSettings, loadSettings, saveSettings } from "./settings";
+import { defaultSettings, loadFilter, loadSettings, saveFilter, saveSettings } from "./settings";
 
 const memKV = (initial?: string) => {
   const m = new Map<string, string>(initial ? [["settings", initial]] : []);
@@ -17,5 +17,12 @@ describe("settings", () => {
     const s = { ...defaultSettings(), theme: "light" as const, contrast: true };
     saveSettings(kv, s);
     expect(loadSettings(kv)).toEqual(s);
+  });
+
+  it("Länder-Filter: leer ohne Eintrag, speichert und lädt wieder", () => {
+    const kv = memKV();
+    expect(loadFilter(kv)).toEqual([]);
+    saveFilter(kv, ["DE"]);
+    expect(loadFilter(kv)).toEqual(["DE"]);
   });
 });

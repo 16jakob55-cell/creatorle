@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { countryName } from "../game/endless";
 import type { Settings } from "../game/settings";
 import Sheet from "./Sheet";
 
@@ -7,9 +8,13 @@ type Props = {
   onChange: (s: Settings) => void;
   onResetStats: () => void;
   onClose: () => void;
+  // Nur im Endlos-Modus: alle Ländercodes der Creator und die gewählten (leer = alle)
+  countries?: string[];
+  selected?: string[];
+  onCountries?: (c: string[]) => void;
 };
 
-export default function SettingsSheet({ settings, onChange, onResetStats, onClose }: Props) {
+export default function SettingsSheet({ settings, onChange, onResetStats, onClose, countries, selected, onCountries }: Props) {
   const [askReset, setAskReset] = useState(false);
   const set = (patch: Partial<Settings>) => onChange({ ...settings, ...patch });
 
@@ -27,6 +32,22 @@ export default function SettingsSheet({ settings, onChange, onResetStats, onClos
         <input type="checkbox" checked={!settings.motion} onChange={(e) => set({ motion: !e.currentTarget.checked })} />
         Animationen aus
       </label>
+      {countries && selected && onCountries && (
+        <>
+          <h3>Endlos-Modus: Länder</h3>
+          <p class="hint">Nur Creator aus den gewählten Ländern kommen vor. Ohne Auswahl sind alle dabei. Das Tagesrätsel bleibt unverändert.</p>
+          {countries.map((code) => (
+            <label class="row" key={code}>
+              <input
+                type="checkbox"
+                checked={selected.includes(code)}
+                onChange={(e) => onCountries(e.currentTarget.checked ? [...selected, code] : selected.filter((x) => x !== code))}
+              />
+              {countryName(code)}
+            </label>
+          ))}
+        </>
+      )}
       <h3>Statistik</h3>
       {askReset ? (
         <>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickEndless, addRecent } from "./endless";
+import { pickEndless, addRecent, filterPool, countryName } from "./endless";
 import { emptyStats, loadEndless, recordEndless, RECENT_LIMIT, type EndlessStats } from "./storage";
 
 const all = Array.from({ length: 30 }, (_, i) => ({ id: `c-${String(i + 1).padStart(4, "0")}` }));
@@ -21,6 +21,28 @@ describe("pickEndless", () => {
   it("fällt bei zu kleiner Liste auf die Wiederhol-Sperre zurück, nie auf das heutige Ziel", () => {
     const small = [{ id: "a" }, { id: "b" }];
     expect(pickEndless(small, { today: "a", recent: ["b"] }, () => 0).id).toBe("b");
+  });
+
+  it("zieht bei Länderfilter nur aus dem Filter, auch wenn die Wiederhol-Sperre greift", () => {
+    const creators = [
+      { id: "de-1", country: "DE" }, { id: "de-2", country: "DE" }, { id: "x-1", country: "other" },
+    ];
+    const pool = filterPool(creators, ["DE"]);
+    for (let i = 0; i < 50; i++) {
+      const t = pickEndless(pool, { today: "de-1", recent: ["de-2"] }, () => i / 50);
+      expect(t.country).toBe("DE");
+    }
+    expect(filterPool(creators, [])).toHaveLength(3);
+  });
+
+  it("gibt bei einem einzigen Creator im Filter trotzdem ein Ziel zurück", () => {
+    const pool = [{ id: "a" }];
+    expect(pickEndless(pool, { today: "a", recent: [] }, () => 0).id).toBe("a");
+  });
+
+  it("countryName zeigt Ländernamen auf Deutsch und Sonstige", () => {
+    expect(countryName("DE")).toBe("Deutschland");
+    expect(countryName("other")).toBe("Sonstige");
   });
 
   it("addRecent hält höchstens RECENT_LIMIT Einträge, neueste zuerst", () => {
