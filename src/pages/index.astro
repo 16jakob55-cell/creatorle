@@ -1,18 +1,31 @@
 ---
+import Base from '../layouts/Base.astro';
+
+const title = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages';
+const description = 'CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages.';
+
+// Strukturierte Daten (schema.org): WebSite und VideoGame
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{ '@type': 'WebSite', name: 'CreatorRaten', url: Astro.site?.href, inLanguage: 'de' },
+		{
+			'@type': 'VideoGame',
+			name: 'CreatorRaten',
+			url: Astro.site?.href,
+			description,
+			genre: 'Ratespiel',
+			inLanguage: 'de',
+			gamePlatform: 'Web Browser',
+			playMode: 'SinglePlayer',
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+		},
+	],
+};
 ---
 
-<html lang="de">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>CreatorRaten</title>
-		<meta name="description" content="CreatorRaten – Errate den YouTuber, Streamer oder TikToker des Tages." />
-	</head>
-	<body>
-		<h1>CreatorRaten</h1>
-		<p>Die Seite wird gerade aufgebaut.</p>
-	</body>
-</html>
+<Base title={title} description={description}>
+	<h1>CreatorRaten</h1>
+	<p>Die Seite wird gerade aufgebaut.</p>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>

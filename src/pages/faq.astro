@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'FAQ – CreatorRaten';
+const description = 'Häufige Fragen zu CreatorRaten, dem täglichen DACH-Creator-Ratespiel.';
+
+// Eine Liste für Seite und FAQPage-Daten, damit beide dasselbe sagen.
+const faqs = [
+	{
+		q: 'Wie oft gibt es ein neues Rätsel?',
+		a: 'Jeden Tag um 00:00 Uhr Berliner Zeit. Alle Spieler in Deutschland, Österreich und der Schweiz haben dann dasselbe Rätsel.',
+	},
+	{
+		q: 'Brauche ich ein Konto?',
+		a: 'Nein. CreatorRaten hat keine Benutzerkonten und keine Anmeldung.',
+	},
+	{
+		q: 'Kann ich jeden Namen eintippen?',
+		a: 'Nein. Vorgeschlagen und akzeptiert werden nur Creator aus unserer Liste. Passt dein Text zu keinem Creator, wird er nicht abgeschickt und kostet keinen Versuch.',
+	},
+	{
+		q: 'Warum zeigt das Spiel Farben und Symbole?',
+		a: 'Damit auch farbenblinde Spieler das Ergebnis lesen können. Jede Kachel hat zusätzlich ein Symbol: ✓ für gleich, ≈ für nah dran, ein Pfeil für die Richtung bei Jahrgang und Reichweite.',
+	},
+	{
+		q: 'Was passiert mit meinen Daten?',
+		a: 'Dein Spielstand und deine Statistik werden nur in deinem Browser gespeichert (localStorage). Die Besucherstatistik kommt ohne Cookies aus.',
+	},
+	{
+		q: 'Was ist der Endlos-Modus?',
+		a: 'Dort spielst du mit einem zufälligen Creator, so oft du willst. Der heutige Tages-Creator kommt dabei nicht vor. Die Statistik des Endlos-Modus ist getrennt und zählt keine Tagesserie.',
+	},
+	{
+		q: 'Ist CreatorRaten offiziell?',
+		a: 'Nein. CreatorRaten ist kein offizielles Angebot der Creator oder der Plattformen.',
+	},
+	{
+		q: 'Mein Creator möchte nicht mehr im Spiel vorkommen. Was kann ich tun?',
+		a: 'Der Kontaktweg dafür steht im Impressum. Dort kann der Creator oder eine Person in seinem Auftrag einen Entfernungswunsch stellen.',
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a },
+	})),
+};
+---
+
+<Base title={title} description={description}>
+	<main>
+		<h1>Häufige Fragen</h1>
+		{
+			faqs.map((f) => (
+				<section>
+					<h2>{f.q}</h2>
+					<p>{f.a}</p>
+				</section>
+			))
+		}
+	</main>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Base>
