@@ -3,8 +3,8 @@ import creatorData from "../data/creators.json";
 import scheduleData from "../data/schedule.json";
 import { compare, type Creator, type Feedback } from "../game/compare";
 import { dailyTarget, todayNumber } from "../game/daily";
-import { addRecent, pickEndless } from "../game/endless";
-import { applySettings, loadSettings, saveSettings, type Settings } from "../game/settings";
+import { addRecent, countryName, filterPool, pickEndless } from "../game/endless";
+import { applySettings, loadFilter, loadSettings, saveFilter, saveSettings, type Settings } from "../game/settings";
 import {
   currentStreak, emptyStats, loadDaily, loadEndless, loadEndlessStats, loadStats, recordEndless, recordFinish,
   saveDaily, saveEndless, saveEndlessStats, saveStats,
@@ -27,9 +27,9 @@ type Mode = "daily" | "endless";
 type SheetName = null | "result" | "stats" | "help" | "settings";
 type Round = { target: Creator; guesses: string[]; status: "playing" | "won" | "lost" };
 
-// Neue Endlos-Runde: Ziel ziehen, in den letzten Zielen vermerken und sofort sichern.
-function startEndless(stats: EndlessStats, today: Creator): { round: Round; stats: EndlessStats } {
-  const target = pickEndless(creators, { today: today.id, recent: stats.recent });
+// Neue Endlos-Runde: Ziel ziehen (aus `pool`), in den letzten Zielen vermerken und sofort sichern.
+function startEndless(stats: EndlessStats, today: Creator, pool: Creator[]): { round: Round; stats: EndlessStats } {
+  const target = pickEndless(pool, { today: today.id, recent: stats.recent });
   const next = { ...stats, recent: addRecent(stats.recent, target.id) };
   saveEndlessStats(localStorage, next);
   saveEndless(localStorage, { v: 1, target: target.id, guesses: [], status: "playing" });
@@ -49,6 +49,10 @@ export default function Game({ mode }: { mode: Mode }) {
     applySettings(document.documentElement, settings);
     saveSettings(localStorage, settings);
   }, [settings]);
+  // Länder-Filter gilt nur für den Endlos-Modus; das Tagesrätsel nutzt immer alle Creator.
+  const [countries, setCountries] = useState<string[]>(() => loadFilter(localStorage));
+  const pool = filterPool(creators, countries);
+  const countryCodes = [...new Set(creators.map((c) => c.country))].sort();
 
   // Alles Laden passiert einmal beim Start, damit eine neue Endlos-Runde nicht die Statistik überschreibt.
   const [start] = useState(() => {
@@ -61,7 +65,7 @@ export default function Game({ mode }: { mode: Mode }) {
     const s = loadEndless(localStorage);
     const target = s && byId.get(s.target);
     if (s && target) return { stats, endStats, round: { target, guesses: s.guesses, status: s.status } as Round };
-    const fresh = startEndless(endStats, dailyToday);
+    const fresh = startEndless(endStats, dailyToday, pool);
     return { stats, endStats: fresh.stats, round: fresh.round };
   });
 
@@ -112,11 +116,24 @@ export default function Game({ mode }: { mode: Mode }) {
   };
 
   const nextRound = () => {
-    const fresh = startEndless(endStats, dailyToday);
+    const fresh = startEndless(endStats, dailyToday, pool);
     setEndStats(fresh.stats);
     setRound(fresh.round);
     setFreshId(null);
     setSheet(null);
+  };
+
+  // Passt das laufende Ziel nicht mehr zum Filter, startet sofort eine neue Runde (ohne Wertung).
+  const changeCountries = (next: string[]) => {
+    setCountries(next);
+    saveFilter(localStorage, next);
+    const nextPool = filterPool(creators, next);
+    if (!nextPool.some((c) => c.id === round.target.id)) {
+      const fresh = startEndless(endStats, dailyToday, nextPool);
+      setEndStats(fresh.stats);
+      setRound(fresh.round);
+      setFreshId(null);
+    }
   };
 
   const resetAll = () => {
@@ -159,7 +176,7 @@ export default function Game({ mode }: { mode: Mode }) {
           <button class="icon" onClick={() => setSheet("settings")} aria-label="Einstellungen">⚙</button>
         </div>
       </header>
-      {endless && <p class="band">Endlos-Modus</p>}
+      {endless && <p class="band">Endlos-Modus{countries.length > 0 && ` · ${countries.map(countryName).join(", ")}`}</p>}
       <p class="info">
         {endless ? "Endlos-Runde" : `Rätsel #${number}`} · Versuch {guesses.length}/{MAX_GUESSES}
       </p>
@@ -203,7 +220,15 @@ export default function Game({ mode }: { mode: Mode }) {
       )}
       {sheet === "help" && <HelpSheet onClose={closeSheet} />}
       {sheet === "settings" && (
-        <SettingsSheet settings={settings} onChange={setSettings} onResetStats={resetAll} onClose={closeSheet} />
+        <SettingsSheet
+          settings={settings}
+          onChange={setSettings}
+          onResetStats={resetAll}
+          onClose={closeSheet}
+          countries={endless ? countryCodes : undefined}
+          selected={countries}
+          onCountries={endless ? changeCountries : undefined}
+        />
       )}
     </>
   );
