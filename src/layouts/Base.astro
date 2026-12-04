@@ -19,6 +19,18 @@ const image = new URL('/og-image.png', Astro.site);
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<!-- Einstellungen vor dem ersten Malen setzen, damit kein Blitzen zwischen Hell und Dunkel passiert -->
+		<script is:inline>
+			try {
+				const s = JSON.parse(localStorage.getItem('settings') || 'null');
+				if (s && s.v === 1) {
+					const r = document.documentElement;
+					r.dataset.theme = s.theme;
+					r.dataset.contrast = s.contrast ? 'on' : 'off';
+					r.dataset.motion = s.motion ? 'on' : 'off';
+				}
+			} catch (e) {}
+		</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={url} />

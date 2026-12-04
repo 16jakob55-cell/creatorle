@@ -112,7 +112,7 @@ main {
 }
 .cols {
   margin-top: 12px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
   text-align: center;
 }
@@ -156,7 +156,9 @@ main {
 .foot { color: var(--muted); font-size: 12px; text-align: center; }
 
 /* Kopfzeile mit Statistik-Knopf links */
-.top { display: grid; grid-template-columns: 44px 1fr 44px; }
+.top { display: grid; grid-template-columns: 88px 1fr 88px; }
+.top-side { display: flex; gap: 2px; }
+.top-side:last-child { justify-self: end; }
 .top h1 { grid-column: 2; }
 .icon {
   min-width: 44px; min-height: 44px;
@@ -244,3 +246,10 @@ a.icon { display: inline-flex; align-items: center; justify-content: center; tex
   cursor: pointer;
 }
 .tab.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+/* Einstellungen: Kontrastfarben (Orange/Blau), Animationen aus. Die Schalter kommen vom <html>-Element. */
+:root[data-contrast="on"] { --green: #e8590c; --yellow: #3b82f6; }
+:root[data-motion="off"] .tiles.flip > div { animation: none; }
+label.row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.help { padding-left: 20px; }
+.help li { margin: 6px 0; }
