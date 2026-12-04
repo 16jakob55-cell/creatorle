@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const title = 'FAQ – CreatorRaten';
-const description = 'Häufige Fragen zu CreatorRaten, dem täglichen DACH-Creator-Ratespiel.';
+const title = 'FAQ – Creatorle';
+const description = 'Häufige Fragen zu Creatorle, dem täglichen DACH-Creator-Ratespiel.';
 
 // Eine Liste für Seite und FAQPage-Daten, damit beide dasselbe sagen.
 const faqs = [
@@ -12,7 +12,7 @@ const faqs = [
 	},
 	{
 		q: 'Brauche ich ein Konto?',
-		a: 'Nein. CreatorRaten hat keine Benutzerkonten und keine Anmeldung.',
+		a: 'Nein. Creatorle hat keine Benutzerkonten und keine Anmeldung.',
 	},
 	{
 		q: 'Kann ich jeden Namen eintippen?',
@@ -31,8 +31,8 @@ const faqs = [
 		a: 'Dort spielst du mit einem zufälligen Creator, so oft du willst. Der heutige Tages-Creator kommt dabei nicht vor. Die Statistik des Endlos-Modus ist getrennt und zählt keine Tagesserie.',
 	},
 	{
-		q: 'Ist CreatorRaten offiziell?',
-		a: 'Nein. CreatorRaten ist kein offizielles Angebot der Creator oder der Plattformen.',
+		q: 'Ist Creatorle offiziell?',
+		a: 'Nein. Creatorle ist kein offizielles Angebot der Creator oder der Plattformen.',
 	},
 	{
 		q: 'Mein Creator möchte nicht mehr im Spiel vorkommen. Was kann ich tun?',
@@ -52,7 +52,6 @@ const jsonLd = {
 ---
 
 <Base title={title} description={description}>
-	<main>
 		<h1>Häufige Fragen</h1>
 		{
 			faqs.map((f) => (
@@ -62,6 +61,5 @@ const jsonLd = {
 				</section>
 			))
 		}
-	</main>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>

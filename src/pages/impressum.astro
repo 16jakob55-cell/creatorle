@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+
+<Base title="Impressum - Creatorle" description="Impressum von Creatorle.">
+	<h1>Impressum</h1>
+	<p>{site.owner}<br />{site.address}</p>
+	<p>E-Mail: {site.email}</p>
+	<h2>Verantwortlich für den Inhalt</h2>
+	<p>{site.owner}, Anschrift wie oben.</p>
+	<h2>Creator-Daten entfernen</h2>
+	<p>
+		Creator, die nicht aufgelistet sein möchten, können sich unter <a href={`mailto:${site.email}`}>{site.email}</a>
+		melden. Der Eintrag wird entfernt.
+	</p>
+	<h2>Hinweis</h2>
+	<p>Creatorle ist kein offizielles Angebot der genannten Creator oder Plattformen.</p>
+</Base>

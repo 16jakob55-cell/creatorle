@@ -61,8 +61,8 @@ describe("share", () => {
   it("Kopf, Raster und Link, ohne Namen; verlorene Runde zeigt X/8", () => {
     const rows = [compare(base, other({ birthYear: 1998, tier: 0, platform: "tiktok" })), compare(base, base)];
     const text = buildShare({ puzzle: 123, rows, won: true });
-    expect(text).toBe("CreatorRaten #123 2/8\n🟩🟩⬆️⬛🟩⬇️\n🟩🟩🟩🟩🟩🟩\ncreatorraten.de");
+    expect(text).toBe("Creatorle #123 2/8\n🟩🟩⬆️⬛🟩⬇️\n🟩🟩🟩🟩🟩🟩\ncreatorle.de");
     expect(text).not.toContain("B");
-    expect(buildShare({ puzzle: "Endlos", rows, won: false }).split("\n")[0]).toBe("CreatorRaten Endlos X/8");
+    expect(buildShare({ puzzle: "Endlos", rows, won: false }).split("\n")[0]).toBe("Creatorle Endlos X/8");
   });
 });

@@ -11,7 +11,7 @@ const symbol = ({ color, arrow }: Cell): string => {
 
 export function buildShare(opts: { puzzle: number | "Endlos"; rows: Feedback[]; won: boolean }): string {
   const score = opts.won ? `${opts.rows.length}/8` : "X/8";
-  const head = `CreatorRaten ${opts.puzzle === "Endlos" ? "Endlos" : `#${opts.puzzle}`} ${score}`;
+  const head = `Creatorle ${opts.puzzle === "Endlos" ? "Endlos" : `#${opts.puzzle}`} ${score}`;
   const grid = opts.rows.map((row) => COLUMNS.map((c) => symbol(row[c])).join(""));
-  return [head, ...grid, "creatorraten.de"].join("\n");
+  return [head, ...grid, "creatorle.de"].join("\n");
 }

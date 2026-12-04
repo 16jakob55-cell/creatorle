@@ -121,7 +121,7 @@ export default function Game({ mode }: { mode: Mode }) {
     <>
       <header class="top">
         <button class="icon" onClick={() => setSheet("stats")} aria-label="Statistik">📊</button>
-        <h1>CreatorRaten</h1>
+        <h1>Creatorle</h1>
         {endless ? (
           <a class="icon" href="/" aria-label="Zum Tagesrätsel">📅</a>
         ) : (

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Game from '../components/Game';
+import AdSlot from '../components/AdSlot.astro';
 import '../styles/global.css';
 
 const title = 'Creatorle – Errate den YouTuber, Streamer oder TikToker des Tages';
@@ -26,28 +27,9 @@ const jsonLd = {
 };
 ---
 
-<<<<<<< HEAD
 <Base title={title} description={description}>
-	<main>
-		<Game mode="daily" client:only="preact" />
-		<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
-	</main>
+	<Game mode="daily" client:only="preact" />
+	<noscript><p>Für das Spiel wird JavaScript benötigt.</p></noscript>
+	<AdSlot size="banner" />
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </Base>
-=======
-<html lang="de">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Creatorle</title>
-		<meta name="description" content="Creatorle – Errate den YouTuber, Streamer oder TikToker des Tages." />
-	</head>
-	<body>
-		<h1>Creatorle</h1>
-		<p>Die Seite wird gerade aufgebaut.</p>
-	</body>
-</html>
->>>>>>> claude/ap7-creatorle-domain-4b63db

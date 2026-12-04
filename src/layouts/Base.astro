@@ -1,4 +1,6 @@
 ---
+import Footer from '../components/Footer.astro';
+
 interface Props {
 	title: string;
 	description: string;
@@ -21,7 +23,7 @@ const image = new URL('/og-image.png', Astro.site);
 		<meta name="description" content={description} />
 		<link rel="canonical" href={url} />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="CreatorRaten" />
+		<meta property="og:site_name" content="Creatorle" />
 		<meta property="og:locale" content="de_DE" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -35,6 +37,9 @@ const image = new URL('/og-image.png', Astro.site);
 		<meta name="twitter:image" content={image} />
 	</head>
 	<body>
-		<slot />
+		<main>
+			<slot />
+		</main>
+		<Footer />
 	</body>
 </html>
